@@ -219,13 +219,13 @@ a:hover { color: var(--terracotta-dark); }
 
 /* ---- CTA BANNER ---- */
 .cta-banner {
-  background: var(--bark);
-  color: white;
+  background: var(--cream);
+  border-top: 1px solid var(--mist);
   text-align: center;
   padding: 5rem 2rem;
 }
-.cta-banner h2 { color: var(--honey-light); margin-bottom: 0.75rem; }
-.cta-banner p { color: rgba(255,255,255,0.75); margin-bottom: 1.5rem; }
+.cta-banner h2 { color: var(--bark); margin-bottom: 0.75rem; }
+.cta-banner p { color: var(--text-light); margin-bottom: 1.5rem; }
 
 /* ---- PAGE HERO ---- */
 .page-hero {
@@ -497,8 +497,7 @@ footer {
   text-align: center;
 }
 .footer-brand .logo { color: var(--honey-light); font-size: 1.2rem; display: block; margin-bottom: 0.5rem; }
-.footer-brand p { font-size: 0.85rem; margin: 0.1rem 0; }
-.footer-links {
+.footer-brand p { font-size: 0.85rem; margin: 0.1rem 0; color: rgba(255,255,255,0.65); }.footer-links {
   display: flex;
   gap: 1.5rem;
   flex-wrap: wrap;
