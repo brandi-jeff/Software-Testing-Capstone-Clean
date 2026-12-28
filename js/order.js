@@ -34,6 +34,12 @@ document.querySelectorAll('.qty-btn').forEach(btn => {
   });
 });
 
+function validateFullName(name, minLast) {
+  const parts = name.split(/\s+/);
+  const letters = (s) => (s.match(/\p{L}/gu) || []).length;
+  return parts.length >= 2 && letters(parts[0]) >= 2 && letters(parts[parts.length - 1]) >= minLast;
+}
+
 // Show/hide delivery address
 const orderType = document.getElementById('order-type');
 const deliveryField = document.getElementById('delivery-address-field');
@@ -55,8 +61,12 @@ if (placeOrderBtn) {
     const totalQty = Object.values(quantities).reduce((a, b) => a + b, 0);
 
     if (!name) { alert('Please enter a name for your order.'); return; }
+    if (!validateFullName(name, 2)) { alert('Please enter your first and last name (at least 2 letters each).'); return; }
     if (!type) { alert('Please select pickup or delivery.'); return; }
     if (type === 'delivery' && !address) { alert('Please enter a delivery address.'); return; }
+    if (type === 'delivery' && !(address.length >= 5 && /\d/.test(address) && /\p{L}/u.test(address))) {
+      alert('Please enter a valid delivery address.'); return;
+    }
     if (totalQty === 0) { alert('Please add at least one item to your order.'); return; }
 
     const msg = type === 'pickup'
