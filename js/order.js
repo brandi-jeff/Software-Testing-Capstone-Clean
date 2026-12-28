@@ -17,7 +17,7 @@ function updateTotal() {
   for (const [item, qty] of Object.entries(quantities)) {
     total += prices[item] * qty;
   }
-  document.getElementById('order-total').textContent = '$' + total.toFixed(2);
+  document.getElementById('order-total').textContent = '€' + total.toFixed(2);
 }
 
 document.querySelectorAll('.qty-btn').forEach(btn => {
