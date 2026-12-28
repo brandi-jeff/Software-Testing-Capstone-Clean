@@ -5,6 +5,12 @@ function validateEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+function validateFullName(name, minLast) {
+  const parts = name.split(/\s+/);
+  const letters = (s) => (s.match(/\p{L}/gu) || []).length;
+  return parts.length >= 2 && letters(parts[0]) >= 2 && letters(parts[parts.length - 1]) >= minLast;
+}
+
 function setError(fieldId, errorId, message) {
   const field = document.getElementById(fieldId);
   const error = document.getElementById(errorId);
@@ -36,6 +42,9 @@ if (form) {
 
     if (!name) {
       setError('name', 'name-error', 'Please enter your full name.');
+      valid = false;
+    } else if (!validateFullName(name, 2)) {
+      setError('name', 'name-error', 'Please enter your first and last name (at least 2 letters each).');
       valid = false;
     }
 
