@@ -497,7 +497,8 @@ footer {
   text-align: center;
 }
 .footer-brand .logo { color: var(--honey-light); font-size: 1.2rem; display: block; margin-bottom: 0.5rem; }
-.footer-brand p { font-size: 0.85rem; margin: 0.1rem 0; color: rgba(255,255,255,0.65); }.footer-links {
+.footer-brand p { font-size: 0.85rem; margin: 0.1rem 0; color: rgba(255,255,255,0.65); }
+.footer-links {
   display: flex;
   gap: 1.5rem;
   flex-wrap: wrap;
